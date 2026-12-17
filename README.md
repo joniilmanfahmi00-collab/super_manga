@@ -5,7 +5,7 @@
 
 <br />
 
-# 🫧 SuperManga
+# SuperManga
 
 ### A Little Library for Your Manga Adventures ✦
 
@@ -37,7 +37,7 @@
 
 <div align="center">
 
-### 🩵 SYSTEM NOTIFICATION
+### SYSTEM NOTIFICATION
 
 **Welcome to SuperManga, Sensei!**
 
