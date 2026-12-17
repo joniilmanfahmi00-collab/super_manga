@@ -1,7 +1,7 @@
  <div align="center">
 
 <!-- TODO: Replace with your Blue Archive-inspired waifu illustration URL -->
-<img src="https://www.pngmart.com/files/Anime-Group-PNG-Free-Download.png" width="220" alt="SuperManga Waifu Character Illustration" />
+<img src="https://e7.pngegg.com/pngimages/906/702/png-clipart-anime-board-waifu-anime-cg-artwork-cartoon.png" width="220" alt="SuperManga Waifu Character Illustration" />
 
 <br />
 
@@ -555,7 +555,7 @@ Manga metadata, covers, and chapter images originate from MangaDex and remain su
 <div align="center">
 
 <!-- TODO: Add a proper character illustration or project banner here -->
-<img src="TODO_WAIFU_IMAGE_URL" width="160" alt="SuperManga Character" />
+<img src="https://www.pngmart.com/files/Anime-Group-PNG-Free-Download.png" width="160" alt="SuperManga Character" />
 
 ### 🫧 Thank You for Visiting, Sensei!
 
