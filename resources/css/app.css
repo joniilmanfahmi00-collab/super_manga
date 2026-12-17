@@ -1,0 +1,53 @@
+/* Import Tailwind v4 */
+@import "tailwindcss";
+
+/* Load Font Space Grotesk ti Google (dipakai oge kanggo cadangan angka 0-9) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+/* 1. Aturan khusus angka 0-9: Otomatis dialihkeun kana Space Grotesk */
+@font-face {
+    font-family: 'Borex';
+    src: local('Space Grotesk');
+    unicode-range: U+0030-0039; /* Karakter Unicode khusus angka 0 dugi ka 9 */
+}
+
+/* 2. Aturan aksara/huruf biasa: Nganggo file Borex Slant ti lokal */
+@font-face {
+    font-family: 'Borex';
+    src: url('/fonts/Borex-Slant.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Konfigurasi Tema Tailwind v4 */
+@theme {
+    /* Fonts */
+    --font-primary: 'Borex', 'Space Grotesk', sans-serif;
+    --font-secondary: 'Space Grotesk', sans-serif;
+
+    /* Colors - Palét Blue Archive */
+    --color-ba-cyan: #00AEEF;
+    --color-ba-blue: #1F88E9;
+    --color-ba-white: #FFFFFF;
+    --color-ba-cream: #F4F7FC;
+    --color-ba-text: #2D3748;
+    --color-ba-muted: #A0AEC0;
+
+    /* Border Radius kanggo Bento Box */
+    --radius-4xl: 2rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-ba-cream); 
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-ba-cyan); 
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ba-blue); 
+}

@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+{
+    Schema::create('manga_tag', function (Blueprint $table) {
+        // Upami ID di tabel mangas tetep angka (auto-increment):
+        $table->foreignUuid('manga_id')->constrained()->cascadeOnDelete();
+        $table->foreignUuid('tag_id')->constrained()->cascadeOnDelete();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('manga_tag');
+    }
+};
