@@ -1,7 +1,7 @@
  <div align="center">
 
 <!-- TODO: Replace with your Blue Archive-inspired waifu illustration URL -->
-<img src="https://e7.pngegg.com/pngimages/906/702/png-clipart-anime-board-waifu-anime-cg-artwork-cartoon.png" width="220" alt="SuperManga Waifu Character Illustration" />
+<img src="https://www.citypng.com/public/uploads/preview/hd-klee-genshin-impact-game-character-png-733961695141827ygs4xwbjqs.png" width="220" alt="SuperManga Waifu Character Illustration" />
 
 <br />
 
