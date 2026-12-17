@@ -1,7 +1,7 @@
  <div align="center">
 
 <!-- TODO: Replace with your Blue Archive-inspired waifu illustration URL -->
-<img src="TODO_WAIFU_IMAGE_URL" width="220" alt="SuperManga Waifu Character Illustration" />
+<img src="https://www.pngmart.com/files/Anime-Group-PNG-Free-Download.png" width="220" alt="SuperManga Waifu Character Illustration" />
 
 <br />
 
