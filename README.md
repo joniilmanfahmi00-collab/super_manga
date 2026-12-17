@@ -1,7 +1,7 @@
- <div align="center">
+<div align="center">
 
 <!-- TODO: Replace with your Blue Archive-inspired waifu illustration URL -->
-<img src="https://www.citypng.com/public/uploads/preview/hd-klee-genshin-impact-game-character-png-733961695141827ygs4xwbjqs.png" width="220" alt="SuperManga Waifu Character Illustration" />
+<img width="2000" height="716" alt="blue-archive-seeklogo" src="https://github.com/user-attachments/assets/f648a638-3e73-4d41-a884-cc3d4af3ff62" />
 
 <br />
 
