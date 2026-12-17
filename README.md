@@ -555,9 +555,9 @@ Manga metadata, covers, and chapter images originate from MangaDex and remain su
 <div align="center">
 
 <!-- TODO: Add a proper character illustration or project banner here -->
-<img src="https://www.pngmart.com/files/Anime-Group-PNG-Free-Download.png" width="160" alt="SuperManga Character" />
+<img width="1280" height="720" alt="Anime-Group-PNG-Free-Download" src="https://github.com/user-attachments/assets/7117e59a-789f-4d27-b314-0bfaa7e19225" />
 
-### 🫧 Thank You for Visiting, Sensei!
+### Thank You for Visiting, Sensei!
 
 *Every chapter has a story. Every reader has an adventure.*
 
