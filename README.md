@@ -1,183 +1,343 @@
-<div align="center">
+ <div align="center">
 
-# ⭕ SuperManga ✦
-
-### ✦ A frosted-glass manga reader for Sensei ✦
-
-<sub>Blue Archive-inspired pastel theme · Laravel 12 · Octane on FrankenPHP</sub>
+<!-- TODO: Replace with your Blue Archive-inspired waifu illustration URL -->
+<img src="TODO_WAIFU_IMAGE_URL" width="220" alt="SuperManga Waifu Character Illustration" />
 
 <br />
 
-<a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-12.x-1F88E9?style=for-the-badge&amp;logo=laravel&amp;logoColor=white" alt="Laravel 12"></a>
-<a href="https://www.php.net"><img src="https://img.shields.io/badge/PHP-8.2%2B-00AEEF?style=for-the-badge&amp;logo=php&amp;logoColor=white" alt="PHP 8.2+"></a>
-<a href="https://laravel.com/docs/octane"><img src="https://img.shields.io/badge/Octane-FrankenPHP-00AEEF?style=for-the-badge&amp;logo=laravel&amp;logoColor=white" alt="Octane FrankenPHP"></a>
-<a href="https://filamentphp.com"><img src="https://img.shields.io/badge/Filament-3.x-1F88E9?style=for-the-badge" alt="Filament 3"></a>
-<a href="https://livewire.laravel.com"><img src="https://img.shields.io/badge/Livewire-Search-A0AEC0?style=for-the-badge&amp;logo=livewire&amp;logoColor=white" alt="Livewire"></a>
-<a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.x-00AEEF?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 4"></a>
+# 🫧 SuperManga
+
+### A Little Library for Your Manga Adventures ✦
+
+**Your personal manga sanctuary, Sensei.**
+
+<sub>Blue Archive-inspired · Pastel Glass UI · Built with Laravel</sub>
+
+<br />
+
+<img src="https://img.shields.io/badge/Laravel-12.x-56B9E9?style=for-the-badge&logo=laravel&logoColor=white" />
+<img src="https://img.shields.io/badge/PHP-8.2%2B-7C9DE8?style=for-the-badge&logo=php&logoColor=white" />
+<img src="https://img.shields.io/badge/Octane-FrankenPHP-72C9E8?style=for-the-badge&logo=frankenphp&logoColor=white" />
+<img src="https://img.shields.io/badge/Filament-3.x-A6A0F5?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Livewire-Search-F08DBB?style=for-the-badge&logo=livewire&logoColor=white" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-4.x-72C9E8?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+
+<br />
+<br />
+
+[ ✦ Explore the Repository ](#-getting-started) · [ Technical Overview ](#-tech-stack) · [ Installation ](#-installation)
+
+<br />
+
+<sub>✦ Welcome back, Sensei. Your next chapter awaits. ✦</sub>
 
 </div>
 
 ---
 
-> 🫧 **Sensei, welcome back to Kivotos!**
-> This repository is **SuperManga** — a manga / comic reading site built on **Laravel 12**, with its catalogue synchronized from the **MangaDex API** (titles, covers, authors, tags, chapters and page images). Everything is served through **Laravel Octane on FrankenPHP**, with a **Filament 3** admin panel and a MangaDex scraper tucked inside it.
->
-> The interface leans on a pastel **Blue Archive** palette with frosted-glass panels, bento grids and rounded corners. ✦
+<div align="center">
 
-> [!NOTE]
-> Local workspace: `C:\laragon\www\super_manga` (Laragon, Windows) · MySQL database `super_manga` · Queue, cache and sessions all on the `database` driver.
+### 🩵 SYSTEM NOTIFICATION
+
+**Welcome to SuperManga, Sensei!**
+
+</div>
+
+SuperManga is a self-hosted manga and comic reading platform built with **Laravel 12**. Its catalogue is synchronized with the **MangaDex API**, including manga titles, covers, authors, tags, chapters, and page images.
+
+Powered by **Laravel Octane on FrankenPHP**, accompanied by a **Filament 3** administration panel and an integrated MangaDex scraper.
+
+The interface takes inspiration from the soft pastel atmosphere of **Blue Archive**, featuring frosted-glass aesthetics, rounded surfaces, subtle colors, and responsive bento layouts.
+
+> 🫧 A comfortable little corner for your manga collection.
+
+<details>
+<summary><strong>📌 Development Environment</strong></summary>
+
+- Workspace: `C:\laragon\www\super_manga`
+- Environment: Laragon on Windows
+- Database: MySQL (`super_manga`)
+- Queue: `database`
+- Cache: `database`
+- Sessions: `database`
+
+</details>
 
 ---
 
-## 🧊 The Briefing
+## 🧊 Project Overview
 
-SuperManga is a small, self-hosted reading platform: a public reader for Sensei's visitors and a private control room for Sensei. Manga metadata and chapter images are pulled from MangaDex by a queued Artisan command, stored in MySQL with UUID primary keys, proxied through Jetpack for faster image loading, and finally surfaced in a responsive bento-style reader.
+SuperManga consists of two primary environments:
 
-| Piece | Where it lives |
+| Environment | Description |
+|---|---|
+| 🌸 Public Reader | Manga discovery, catalogue, bookmarks, and chapter reading |
+| 🛰 Administration | Manga management, MangaDex synchronization, and scraper monitoring |
+
+Manga metadata and chapter images are retrieved through queued Artisan commands, stored in MySQL using UUID primary keys, proxied through Jetpack for image loading, and presented through a responsive bento-style interface.
+
+### System Architecture
+
+| Component | Location |
 |---|---|
 | Public reader | `routes/web.php` → `HomeController`, `MangaController` |
-| Admin control room | `/admin` → Filament panel (`AdminPanelProvider`) |
-| MangaDex synchroniser | `app/Console/Commands/SyncMangaDex.php` |
-| Scraper UI | `app/Filament/Pages/MangaDexScraper.php` |
+| Admin control room | `/admin` → Filament panel |
+| MangaDex synchronizer | `app/Console/Commands/SyncMangaDex.php` |
+| Scraper interface | `app/Filament/Pages/MangaDexScraper.php` |
 | Sitemap generator | `app/Jobs/GenerateSitemapJob.php` |
-| Quick-search dropdown | `app/Livewire/SearchComponent.php` |
-| Octane configuration | `config/octane.php` + `OCTANE_SERVER=frankenphp` |
+| Live search | `app/Livewire/SearchComponent.php` |
+| Octane configuration | `config/octane.php` |
 
 ---
 
-## ✦ Feature Panels
+## ✦ Feature Collection
 
-### 🕮 Public reader
+### 🌸 01. Public Manga Reader
 
-| Route | Name | What it does |
+| Route | Name | Description |
 |---|---|---|
 | `GET /` | `home` | Latest manga, 15 per page |
-| `GET /manga/{manga:slug}` | `manga.show` | Manga details, chapters (newest first), tags, 5 random recommendations |
-| `GET /manga/{manga:slug}/{chapter:slug}` | `manga.read` | Chapter reader with previous/next navigation and 5 recommendations |
-| `GET /collection` | `collection` | Full catalogue, 18 per page |
-| `GET /bookmark` | `bookmark` | Bookmark page (kept in the browser's LocalStorage / cookies) |
-| `GET /search?q=…` | `search` | Searches title and description, 12 per page |
-| `GET /admin` | Filament | Sensei's admin panel |
+| `GET /manga/{manga:slug}` | `manga.show` | Manga details, chapters, tags, recommendations |
+| `GET /manga/{manga:slug}/{chapter:slug}` | `manga.read` | Chapter reader with previous/next navigation |
+| `GET /collection` | `collection` | Complete manga catalogue, 18 per page |
+| `GET /bookmark` | `bookmark` | Browser-based bookmarks using LocalStorage / cookies |
+| `GET /search?q=…` | `search` | Manga title and description search |
+| `GET /admin` | Filament | Administration panel |
 
-- **Live search dropdown** (`SearchComponent`): appears after two characters, shows at most five results.
-- **Jetpack image proxy**: `Manga::jetpack_cover` and `Chapter::jetpack_images` rewrite `https://…` into `https://i2.wp.com/…` to dodge hotlink blocking and speed up covers.
-- **SEO ready**: dynamic titles, descriptions, keywords, canonical URLs, Open Graph and Twitter cards in `components/layouts/app.blade.php`.
-- **Adsterra slots**: `x-ads.adsterra` in the header, below the content and as a floating unit.
-- **Extras**: custom 404 page, separate desktop and mobile navigation, paginated bento grid.
+**Reader highlights**
 
-### 🛠 Sensei's control room
+- 🔎 Live search dropdown appears after two characters and displays up to five results.
+- 🖼 Jetpack image proxy for manga covers and chapter images.
+- 🏷 Manga tags and metadata synchronization.
+- 📚 Chapter navigation and recommendations.
+- 🔖 Browser-based bookmark functionality.
+- 🌐 Dynamic SEO metadata, canonical URLs, Open Graph, and Twitter cards.
+- 📢 Adsterra advertising placements.
+- 📱 Responsive desktop and mobile navigation.
+- 🧩 Custom 404 page and paginated bento grid.
 
-- Filament panel at `/admin`, amber primary colour, with login enabled.
-- Dedicated **Manga Scraper** page (group *System Tools*):
-  - Pick a language (`id` or `en`) and a manga limit.
-  - Pressing **Mulai Sekrepan MangaDex** runs `Artisan::queue('mangadex:sync', …)`.
-  - Reads `storage/logs/scraper.log` live and can clear it from the UI.
+### 🛰 02. Sensei's Administration Room
 
-### 🛰 MangaDex synchronisation
+The administration panel is powered by Filament 3 and available at `/admin`.
+
+**Manga Scraper**
+
+Located under *System Tools → Manga Scraper*.
+
+Features:
+
+- Select synchronization language (`id` or `en`).
+- Configure the manga synchronization limit.
+- Queue synchronization through Artisan.
+- Monitor `storage/logs/scraper.log` directly from the interface.
+- Clear scraper logs through the administration panel.
+
+Command execution:
 
 ```powershell
 php artisan mangadex:sync --lang=id --limit=20
 ```
 
-1. Calls `GET https://api.mangadex.org/manga` (ordered by `updatedAt`, includes `cover_art` and `author`, filtered by `availableTranslatedLanguage`).
-2. Upserts into `mangas`, reusing the MangaDex ID as the UUID primary key.
-3. Synchronises tags into `tags` and the `manga_tag` pivot.
-4. For each manga, fetches up to 40 chapters and, for every new one, resolves the page images via the At-Home server (`baseUrl/data/hash/filename`), storing them as JSON in `images_data`.
-5. Dispatches `GenerateSitemapJob` for each freshly saved chapter.
+### 🗺 03. MangaDex Synchronization
+
+The synchronization process retrieves manga data from MangaDex and stores it locally.
+
+**Workflow**
+
+1. Request manga metadata from `GET https://api.mangadex.org/manga`.
+2. Retrieve manga covers and author information.
+3. Upsert manga records using MangaDex IDs as UUID primary keys.
+4. Synchronize tags into `tags` and the `manga_tag` pivot table.
+5. Retrieve up to 40 chapters for each manga.
+6. Resolve chapter page images through MangaDex At-Home servers.
+7. Store image information as JSON in `images_data`.
+8. Dispatch `GenerateSitemapJob` for every newly saved chapter.
 
 > [!TIP]
-> MangaDex caps `limit` at 100 per request, so the command pages through `offset` until the requested total is reached, sleeping politely between calls to stay clear of rate limits.
+> MangaDex limits each request to 100 records. The synchronization command handles pagination through `offset` and introduces delays between requests to avoid unnecessary API pressure.
 
-### 🗺 Automatic sitemap
+### 🧭 04. Automatic Sitemap Generation
 
-`GenerateSitemapJob` (queued) collects every manga slug plus the 10 000 most recent chapters, renders `resources/views/sitemap.blade.php` into XML, and writes `public/sitemap.xml`.
+`GenerateSitemapJob` generates an XML sitemap asynchronously.
+
+It collects:
+
+- Manga slugs.
+- The 10,000 most recent chapters.
+
+The generated XML is rendered through:
+
+`resources/views/sitemap.blade.php`
+
+Output:
+
+`public/sitemap.xml`
 
 ---
 
-## 🧩 Tech Stack
+## 🧩 Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Backend | PHP `^8.2`, Laravel `^12.0` |
-| High-performance server | Laravel Octane `^2.19` with FrankenPHP |
-| Admin panel | Filament `^3.3` |
-| Reactivity | Livewire |
-| Frontend build | Vite `^6`, `laravel-vite-plugin`, Tailwind CSS `^4` |
-| Database (local) | MySQL (`super_manga`), UUID migrations |
-| Queue · Cache · Sessions | `database` driver |
-| Data source | MangaDex API + At-Home image servers |
-| Image proxy | Jetpack (`i2.wp.com`) |
-| Ads | Adsterra |
-| Dev tooling | Faker, Pail, Pint, Sail, Collision, PHPUnit 11 |
+| Application Server | Laravel Octane `^2.19` |
+| Runtime Server | FrankenPHP |
+| Administration | Filament `^3.3` |
+| Reactive Components | Livewire |
+| Frontend Build | Vite `^6` |
+| CSS Framework | Tailwind CSS `^4` |
+| Database | MySQL / MariaDB |
+| Primary Keys | UUID |
+| Queue | Database Driver |
+| Cache | Database Driver |
+| Sessions | Database Driver |
+| Manga Data | MangaDex API |
+| Chapter Images | MangaDex At-Home |
+| Image Proxy | Jetpack (`i2.wp.com`) |
+| Advertising | Adsterra |
+| Development Tools | Faker, Pail, Pint, Sail |
+| Testing | PHPUnit 11 |
 
-> 🎨 **Glass palette** (from `resources/css/app.css`): `ba-cyan #00AEEF` · `ba-blue #1F88E9` · `ba-white #FFFFFF` · `ba-cream #F4F7FC` · `ba-text #2D3748` · `ba-muted #A0AEC0`.
-> **Typography**: *Borex* (headings) with *Space Grotesk* (body and numerals).
+### 🎨 Visual Identity
+
+The interface uses a soft pastel palette inspired by Blue Archive's visual atmosphere.
+
+| Color | Hex | Usage |
+|---|---|---|
+| 🩵 BA Cyan | `#00AEEF` | Primary accents |
+| 💙 BA Blue | `#1F88E9` | Interactive elements |
+| 🤍 BA White | `#FFFFFF` | Glass surfaces |
+| 🌫 BA Cream | `#F4F7FC` | Background |
+| 🖤 BA Text | `#2D3748` | Primary typography |
+| 🩶 BA Muted | `#A0AEC0` | Secondary typography |
+| 💜 Soft Lavender | `#A6A0F5` | Decorative accents |
+| 🌸 Pastel Pink | `#F08DBB` | Secondary accents |
+
+**Typography**
+
+- Borex — Headings
+- Space Grotesk — Body text and numerals
+
+**Design direction**
+
+- Frosted glass surfaces
+- Soft translucent panels
+- Subtle borders and shadows
+- Rounded corners
+- Pastel gradients
+- Bento-inspired layouts
+- Clean and spacious typography
 
 ---
 
-## 🗂 Repository Map
+## 🗂 Repository Structure
 
 ```text
 app/
-  Console/Commands/SyncMangaDex.php   # MangaDex -> database
-  Filament/Pages/MangaDexScraper.php  # scraper UI at /admin
-  Http/Controllers/
-    HomeController.php               # GET /
-    MangaController.php              # show, read, collection, bookmark, search
-  Jobs/GenerateSitemapJob.php         # writes public/sitemap.xml
-  Livewire/SearchComponent.php       # live search dropdown
-  Models/
-    Manga.php                        # HasUuids · chapters() · tags() · jetpack_cover
-    Chapter.php                      # images_data cast to array · jetpack_images
-    Tag.php                          # UUID · mangas()
-  Providers/Filament/AdminPanelProvider.php
+  Console/Commands/
+    SyncMangaDex.php
 
-config/octane.php                    # FrankenPHP default, watch list, garbage 50 MB
-routes/web.php                       # the six public routes above
-database/migrations/                 # mangas · chapters · tags · manga_tag (+ Laravel defaults)
-resources/views/
-  home.blade.php
-  manga/{show,read,collection,bookmark,search}.blade.php
-  components/layouts/app.blade.php
-  components/{manga-card,bento-box,footer,nav/*,ads/adsterra}.blade.php
-  livewire/search-component.blade.php
-  filament/pages/manga-dex-scraper.blade.php
-  sitemap.blade.php
+  Filament/Pages/
+    MangaDexScraper.php
+
+  Http/Controllers/
+    HomeController.php
+    MangaController.php
+
+  Jobs/
+    GenerateSitemapJob.php
+
+  Livewire/
+    SearchComponent.php
+
+  Models/
+    Manga.php
+    Chapter.php
+    Tag.php
+
+  Providers/Filament/
+    AdminPanelProvider.php
+
+config/
+  octane.php
+
+routes/
+  web.php
+
+database/
+  migrations/
+
+resources/
+  views/
+    home.blade.php
+
+    manga/
+      show.blade.php
+      read.blade.php
+      collection.blade.php
+      bookmark.blade.php
+      search.blade.php
+
+    components/
+      layouts/app.blade.php
+      manga-card.blade.php
+      bento-box.blade.php
+      footer.blade.php
+      nav/
+      ads/adsterra.blade.php
+
+    livewire/
+      search-component.blade.php
+
+    filament/pages/
+      manga-dex-scraper.blade.php
+
+    sitemap.blade.php
 ```
 
-**Relationships**
+### Database Relationships
 
-- `mangas (1) ── (N) chapters` through `chapters.manga_id` (`cascadeOnDelete`).
-- `mangas (N) ── (N) tags` through the `manga_tag` pivot.
+```text
+mangas (1) ────── (N) chapters
+                     |
+                     └── chapters.manga_id
+                         cascadeOnDelete
+
+mangas (N) ────── (N) tags
+                     |
+                     └── manga_tag pivot
+```
 
 ---
 
-## 🚀 Getting Started — Sensei's Checklist
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- PHP 8.2+ with the usual Laravel extensions (and what FrankenPHP needs)
-- Composer 2
-- Node.js LTS + npm
-- MySQL / MariaDB running (Laragon is fine)
-- The FrankenPHP binary for Octane
+Make sure the following dependencies are available:
+
+- PHP 8.2+ with required Laravel extensions.
+- Composer 2.
+- Node.js LTS and npm.
+- MySQL or MariaDB.
+- FrankenPHP binary for Octane.
 
 ### Installation
 
 ```powershell
 cd C:\laragon\www\super_manga
 
-# 1. PHP and JS dependencies
+# 1. Install dependencies
 composer install
 npm install
 
-# 2. Environment
+# 2. Configure environment
 copy .env.example .env
 php artisan key:generate
 
-# 3. Configure .env, for example:
+# 3. Configure your .env file
 # APP_NAME=SuperManga
-# APP_URL=http://super_manga.test      (or http://localhost:8000)
+# APP_URL=http://super_manga.test
 # DB_CONNECTION=mysql
 # DB_HOST=127.0.0.1
 # DB_PORT=3306
@@ -189,129 +349,222 @@ php artisan key:generate
 # SESSION_DRIVER=database
 # OCTANE_SERVER=frankenphp
 
-# 4. Create the empty super_manga database in MySQL, then:
+# 4. Create the database in MySQL
 php artisan migrate
 
-# 5. Create the Filament admin user:
+# 5. Create an administrator account
 php artisan make:filament-user
 
-# 6. Frontend
-npm run dev          # development (watching)
-# npm run build      # production
+# 6. Start frontend development
+npm run dev
 
-# 7. Serve the app (either option):
+# Production frontend build
+# npm run build
+
+# 7. Start Laravel
 php artisan serve
-# or through Octane:
+
+# Alternatively, use FrankenPHP
 php artisan octane:start --server=frankenphp --host=127.0.0.1 --port=8000 --watch
 ```
 
-`composer run dev` (bundled with the project) launches `serve` + `queue:listen` + `pail` + `vite` together through `concurrently`.
+You can also use the bundled development command:
+
+```powershell
+composer run dev
+```
+
+It launches the development server, queue listener, Pail, and Vite through `concurrently`.
 
 ---
 
-## ⚡ Octane on FrankenPHP
+## ⚡ High-Performance Runtime
 
-Active configuration:
+### Laravel Octane + FrankenPHP
 
-- `.env`: `OCTANE_SERVER=frankenphp`
-- `config/octane.php`: `server => env('OCTANE_SERVER', 'roadrunner')`, watching `app`, `bootstrap`, `config/**/*.php`, `database/**/*.php`, `public/**/*.php`, `resources/**/*.php`, `routes`, `composer.lock` and `.env`; garbage collection at 50 MB; 30-second maximum execution time.
+SuperManga uses Laravel Octane with FrankenPHP to serve application requests through long-lived workers.
+
+**Active configuration**
+
+| Setting | Value |
+|---|---|
+| `OCTANE_SERVER` | `frankenphp` |
+| Garbage collection threshold | 50 MB |
+| Maximum execution time | 30 seconds |
+| Worker model | Long-lived workers |
+
+### Installation
 
 ```powershell
-# Once, if Octane was never installed:
 php artisan octane:install --server=frankenphp
+```
 
-# Start:
+### Start the Server
+
+```powershell
 php artisan octane:start --server=frankenphp --host=127.0.0.1 --port=8000
+```
 
-# Development with auto-reload:
+Development with automatic reload:
+
+```powershell
 php artisan octane:start --server=frankenphp --watch
+```
 
-# Tuning:
+Worker tuning:
+
+```powershell
 php artisan octane:start --server=frankenphp --workers=4 --max-requests=500
+```
 
-# Reload / stop / status:
+Runtime management:
+
+```powershell
 php artisan octane:reload
 php artisan octane:stop
 php artisan octane:status
 ```
 
-> 🫧 **Long-lived worker etiquette**: keep no request state in singletons or statics, and run `octane:reload` after changing configuration or `.env` (or rely on `--watch` whilst developing).
+> [!IMPORTANT]
+> Octane workers are long-lived. Avoid keeping request-specific state in singletons or static properties. Reload workers after changing configuration or environment variables.
 
 ---
 
-## 📮 Queue & the Scraper
+## 📮 Queue & Scraper Management
 
-The scraper runs on the database queue, so a worker must be alive:
+The MangaDex scraper uses Laravel's database queue.
+
+A queue worker must remain active for background jobs to execute.
 
 ```powershell
 php artisan queue:listen --tries=1
-# or:
+```
+
+Alternatively:
+
+```powershell
 php artisan queue:work
 ```
 
-Manual runs:
+### Manual Synchronization
 
 ```powershell
+# Indonesian manga
 php artisan mangadex:sync --lang=id --limit=20
+
+# English manga
 php artisan mangadex:sync --lang=en --limit=50
 ```
 
-Through the panel:
+### Through the Administration Panel
 
-1. Visit `/admin` and log in.
-2. Open *System Tools → Manga Scraper*.
-3. Choose a language and limit, then press **Mulai Sekrepan MangaDex**.
-4. Watch `storage/logs/scraper.log` from the same page.
+1. Visit `/admin`.
+2. Log in using your administrator account.
+3. Navigate to *System Tools → Manga Scraper*.
+4. Select the synchronization language and limit.
+5. Press **Mulai Sekrepan MangaDex**.
+6. Monitor the scraper log directly from the interface.
 
 ---
 
-## 🌍 Environment Variables Worth Knowing
+## 🌍 Environment Configuration
 
-| Key | Local example | Purpose |
+| Variable | Example | Description |
 |---|---|---|
-| `APP_NAME` | `SuperManga` | App name and tab title |
-| `APP_URL` | `http://localhost:8000` | Used for canonical and Open Graph URLs |
-| `DB_CONNECTION` | `mysql` | `.env.example` ships with `sqlite`; this machine uses MySQL |
-| `DB_DATABASE` | `super_manga` | Create it before migrating |
-| `QUEUE_CONNECTION` | `database` | Required for the scraper and sitemap jobs |
-| `OCTANE_SERVER` | `frankenphp` | Which Octane server to boot |
+| `APP_NAME` | `SuperManga` | Application name |
+| `APP_URL` | `http://localhost:8000` | Canonical and Open Graph URL |
+| `DB_CONNECTION` | `mysql` | Database connection |
+| `DB_DATABASE` | `super_manga` | Database name |
+| `QUEUE_CONNECTION` | `database` | Background job driver |
+| `CACHE_STORE` | `database` | Cache driver |
+| `SESSION_DRIVER` | `database` | Session driver |
+| `OCTANE_SERVER` | `frankenphp` | Octane runtime server |
 
 ---
 
 ## 🧪 Testing & Code Quality
 
+Run the application test suite:
+
 ```powershell
 php artisan test
-# or:
-vendor\bin\phpunit
+```
 
-# Format with Laravel Pint:
+Or use PHPUnit directly:
+
+```powershell
+vendor\bin\phpunit
+```
+
+Format the codebase with Laravel Pint:
+
+```powershell
 vendor\bin\pint
 ```
 
 ---
 
-## 📦 A Short Deployment Note
+## 📦 Deployment
+
+A simplified production deployment workflow:
 
 ```bash
+# Install production dependencies
 composer install --no-dev --optimize-autoloader
+
+# Build frontend assets
 npm ci && npm run build
+
+# Apply database migrations
 php artisan migrate --force
-php artisan config:cache && php artisan route:cache && php artisan view:cache
-php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=8000 --workers=4 --max-requests=500
-# Keep Octane and queue:work alive with supervisor or systemd
+
+# Cache application configuration
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Start FrankenPHP through Octane
+php artisan octane:start \
+  --server=frankenphp \
+  --host=0.0.0.0 \
+  --port=8000 \
+  --workers=4 \
+  --max-requests=500
 ```
 
-Set the production `APP_URL` correctly (it feeds canonical, Open Graph and the sitemap), and make sure the queue worker may write to `public/sitemap.xml`.
+**Production considerations**
+
+- Keep Octane workers alive through Supervisor or systemd.
+- Run queue workers persistently.
+- Configure the correct production `APP_URL`.
+- Ensure the queue worker has permission to write to `public/sitemap.xml`.
+- Configure database credentials and environment variables securely.
 
 ---
 
-## 📜 Licence
+## 📜 License & Credits
 
-The Laravel skeleton is open-sourced under the [MIT licence](https://opensource.org/licenses/MIT). The SuperManga application code in this repository follows the project's own licence unless stated otherwise. Manga metadata, covers and chapter images originate from MangaDex and remain subject to MangaDex's terms. ⭕
+The Laravel skeleton is open-sourced under the [MIT License](https://opensource.org/licenses/MIT).
+
+The SuperManga application code follows the project's own license unless otherwise stated.
+
+Manga metadata, covers, and chapter images originate from MangaDex and remain subject to their respective terms and conditions.
+
+---
 
 <div align="center">
 
-<sub>Made with 🫧 frosted glass and a little Kivotos spirit · SuperManga ✦</sub>
+<!-- TODO: Add a proper character illustration or project banner here -->
+<img src="TODO_WAIFU_IMAGE_URL" width="160" alt="SuperManga Character" />
+
+### 🫧 Thank You for Visiting, Sensei!
+
+*Every chapter has a story. Every reader has an adventure.*
+
+<br />
+
+**Made with 💙, Laravel, and a little Kivotos spirit.**
+
+<sub>SuperManga ✦ Your Manga Sanctuary</sub>
 
 </div>
